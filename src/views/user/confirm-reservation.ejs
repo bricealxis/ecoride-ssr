@@ -1,0 +1,20 @@
+<%- include('../layouts/main-start') %>
+
+<h2>Confirmer la réservation</h2>
+
+<p>
+  <b><%= trajet.depart_ville %></b> → <b><%= trajet.arrivee_ville %></b><br>
+  Départ : <%= new Date(trajet.depart_datetime).toLocaleString() %>
+</p>
+
+<p>
+  Prix : <b><%= trajet.prix %> crédits</b><br>
+  Places restantes : <%= trajet.placesRestantes %>
+</p>
+
+<form method="post">
+  <button class="btn">Confirmer et utiliser mes crédits</button>
+  <a class="btn" href="/covoiturages/<%= trajet.id %>">Annuler</a>
+</form>
+
+<%- include('../layouts/main-end') %>

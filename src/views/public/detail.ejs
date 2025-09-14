@@ -1,0 +1,31 @@
+<%- include('../layouts/main-start') %>
+<h2>Détail trajet</h2>
+<p><%= trajet.depart_ville %> → <%= trajet.arrivee_ville %> — <%= new Date(trajet.depart_datetime).toLocaleString() %></p>
+<p>Prix: <%= trajet.prix %> — Places: <%= trajet.places_restantes %>/<%= trajet.places_total %></p>
+<p>Véhicule: <%= trajet.marque || '-' %> <%= trajet.modele || '' %> (<%= trajet.energie || 'n/a' %>)</p>
+<% if (user) { %>
+  <a class="btn" href="/user/covoiturages/<%= trajet.id %>/reserver">Participer</a>
+<% } else { %>
+  <a class="btn" href="/auth/login">Se connecter pour réserver</a>
+<% } %>
+<h3>Avis</h3>
+<ul>
+  <% avis.forEach(a=> { %>
+    <li><b><%= a.pseudo %></b> — <%= a.note %>/5 — <%= a.commentaire %></li>
+  <% }) %>
+</ul>
+<h3>Soumettre un avis</h3>
+<% if (user) { %>
+<form method="post" action="/covoiturages/<%= trajet.id %>/avis">
+  <input type="hidden" name="chauffeurId" value="<%= trajet.chauffeur_id %>">
+  <label>Note</label>
+  <input type="number" name="note" min="1" max="5" required>
+  <label>Commentaire</label>
+  <input type="text" name="commentaire">
+  <button class="btn">Envoyer à la modération</button>
+</form>
+<% } else { %>
+  <a href="/auth/login">Connectez-vous pour laisser un avis</a>
+<% } %>
+
+<%- include('../layouts/main-end') %>

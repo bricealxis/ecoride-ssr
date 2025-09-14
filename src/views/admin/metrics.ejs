@@ -1,0 +1,30 @@
+<%- include('../layouts/main-start') %>
+
+<h2>Métriques journalières</h2>
+
+<% if (!data.length) { %>
+  <p>Aucune donnée disponible.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Jour</th>
+        <th>Covoiturages créés</th>
+        <th>Réservations</th>
+        <th>Crédits dépensés</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data.forEach(d => { %>
+        <tr>
+          <td><%= d.day %></td>
+          <td><%= d.covoituragesCreated %></td>
+          <td><%= d.reservations %></td>
+          <td><%= d.creditsSpent %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../layouts/main-end') %>

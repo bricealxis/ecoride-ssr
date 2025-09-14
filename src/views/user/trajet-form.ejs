@@ -1,0 +1,27 @@
+<%- include('../layouts/main-start') %>
+
+<h2>Proposer un trajet</h2>
+
+<form method="post" class="form">
+  <label>Ville de départ</label>
+  <input type="text" name="departVille" placeholder="Paris" required>
+
+  <label>Ville d’arrivée</label>
+  <input type="text" name="arriveeVille" placeholder="Lyon" required>
+
+  <label>Date</label>
+  <input type="date" name="departDate" required>
+
+  <label>Heure</label>
+  <input type="time" name="departHeure" required>
+
+  <label>Prix (crédits)</label>
+  <input type="number" name="prix" min="1" required>
+
+  <label>Nombre de places</label>
+  <input type="number" name="places" min="1" max="8" required>
+
+  <button class="btn">Créer le trajet</button>
+</form>
+
+<%- include('../layouts/main-end') %>

@@ -1,0 +1,17 @@
+<%- include('../layouts/main-start') %>
+<h2>Résultats</h2>
+<% if (suggestion) { %>
+  <div class="alert">Aucun trouvé. Essayez la date la plus proche : <strong><%= suggestion %></strong></div>
+<% } %>
+<div class="grid-cards">
+  <% trajets.forEach(t => { %>
+    <article class="card">
+      <header><strong><%= t.departVille %> → <%= t.arriveeVille %></strong></header>
+      <div><small><%= new Date(t.departDateTime).toLocaleString() %></small></div>
+      <div>Prix: <b><%= t.prix %></b> — Places: <%= t.placesRestantes %>/<%= t.placesTotal %></div>
+      <div>Écologique: <%= t.energie === 'electrique' ? '✅' : '—' %> <% if (t.noteMoy) { %> • Note: <%= t.noteMoy %>/5 <% } %></div>
+      <footer><a class="btn" href="/covoiturages/<%= t.id %>">Détail</a></footer>
+    </article>
+  <% }) %>
+</div>
+<%- include('../layouts/main-end') %>

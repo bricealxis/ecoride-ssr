@@ -1,0 +1,9 @@
+<%- include('../layouts/main-start') %>
+<h1>Bienvenue sur EcoRide</h1>
+<form action="/covoiturages" method="get" class="grid">
+  <input name="from" placeholder="Ville de départ">
+  <input name="to" placeholder="Ville d’arrivée">
+  <input name="date" type="date">
+  <button>Rechercher</button>
+</form>
+<%- include('../layouts/main-end') %>

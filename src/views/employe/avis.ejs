@@ -1,0 +1,43 @@
+<%- include('../layouts/main-start') %>
+
+<h2>Modération des avis</h2>
+
+<p>Les avis ci-dessous sont en attente de validation. Vous pouvez les <b>approuver</b> (ils seront copiés en MySQL et visibles publiquement) ou les <b>rejeter</b>.</p>
+
+<% if (!pending || !pending.length) { %>
+  <div class="alert">Aucun avis en attente.</div>
+<% } else { %>
+  <table class="table" style="width:100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="text-align:left; border-bottom:1px solid #e2e8f0; padding:8px;">Date</th>
+        <th style="text-align:left; border-bottom:1px solid #e2e8f0; padding:8px;">Chauffeur</th>
+        <th style="text-align:left; border-bottom:1px solid #e2e8f0; padding:8px;">Auteur</th>
+        <th style="text-align:left; border-bottom:1px solid #e2e8f0; padding:8px;">Note</th>
+        <th style="text-align:left; border-bottom:1px solid #e2e8f0; padding:8px;">Commentaire</th>
+        <th style="text-align:left; border-bottom:1px solid #e2e8f0; padding:8px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% pending.forEach(p => { %>
+        <tr>
+          <td style="padding:8px;"><%= new Date(p.createdAt).toLocaleString() %></td>
+          <td style="padding:8px;">#<%= p.chauffeurId %></td>
+          <td style="padding:8px;">#<%= p.auteurId %></td>
+          <td style="padding:8px;"><%= p.note %>/5</td>
+          <td style="padding:8px;"><%= p.commentaire %></td>
+          <td style="padding:8px;">
+            <form method="post" action="/employe/avis/<%= p._id %>/approve" style="display:inline">
+              <button class="btn" type="submit">Approuver</button>
+            </form>
+            <form method="post" action="/employe/avis/<%= p._id %>/reject" style="display:inline; margin-left:6px;">
+              <button class="btn" type="submit">Rejeter</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../layouts/main-end') %>

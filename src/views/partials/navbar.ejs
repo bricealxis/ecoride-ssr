@@ -1,0 +1,16 @@
+<nav class="nav">
+  <a href="/">EcoRide</a>
+  <div class="links">
+    <% if (user && (user.role==='employe' || user.role==='admin')) { %>
+  <a href="/employe/avis">Modération</a>
+    <% } %>
+    <a href="/covoiturages">Covoiturages</a>
+    <% if (!user) { %>
+      <a href="/auth/login">Connexion</a>
+      <a href="/auth/register">Créer un compte</a>
+    <% } else { %>
+      <a href="/user">Mon espace (<%= user.pseudo %>)</a>
+      <form action="/auth/logout" method="post" style="display:inline"><button>Déconnexion</button></form>
+    <% } %>
+  </div>
+</nav>

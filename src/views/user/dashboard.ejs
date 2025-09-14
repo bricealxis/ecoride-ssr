@@ -1,0 +1,56 @@
+<%- include('../layouts/main-start') %>
+
+<h2>Mon espace</h2>
+<p>
+  Bonjour <b><%= me.pseudo %></b> — Rôle : <b><%= me.role %></b> —
+  Crédits : <b><%= me.credits %></b>
+</p>
+
+<p>
+  <a class="btn" href="/user/trajets/new">Proposer un trajet</a>
+</p>
+
+<hr>
+
+<h3>Mes trajets (chauffeur)</h3>
+<% if (!mesTrajets.length) { %>
+  <p>Aucun trajet proposé pour l’instant.</p>
+<% } %>
+<ul>
+  <% mesTrajets.forEach(t => { %>
+    <li style="margin:8px 0;">
+      #<%= t.id %> — <b><%= t.depart_ville %></b> → <b><%= t.arrivee_ville %></b>
+      — <small><%= new Date(t.depart_datetime).toLocaleString() %></small>
+      — État : <b><%= t.etat %></b>
+      <form method="post" action="/user/covoiturages/<%= t.id %>/demarrer" style="display:inline">
+        <button class="btn">Démarrer</button>
+      </form>
+      <form method="post" action="/user/covoiturages/<%= t.id %>/arriver" style="display:inline">
+        <button class="btn">Arriver</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+
+<hr>
+
+<h3>Mes réservations</h3>
+<% if (!mesResa.length) { %>
+  <p>Aucune réservation pour l’instant.</p>
+<% } %>
+<ul>
+  <% mesResa.forEach(r => { %>
+    <li style="margin:8px 0;">
+      Trajet #<%= r.covoiturage_id %> — <b><%= r.depart_ville %></b> → <b><%= r.arrivee_ville %></b>
+      — <small><%= new Date(r.depart_datetime).toLocaleString() %></small>
+      — Statut : <b><%= r.statut %></b>
+      <% if (r.statut === 'reserve') { %>
+        <form method="post" action="/user/reservations/<%= r.id %>/annuler" style="display:inline">
+          <button class="btn">Annuler</button>
+        </form>
+      <% } %>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('../layouts/main-end') %>
